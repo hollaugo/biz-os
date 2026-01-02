@@ -10,7 +10,11 @@ export default async function Home() {
     session = await auth0.getSession();
   } catch (error) {
     // Invalid session - treat as logged out
-    console.error("Session error on home page:", error);
+    // Suppress JWEInvalid errors which happen when secrets change or cookies are stale
+    const isJweError = error instanceof Error && (error.message.includes('JWEInvalid') || (error as any).code === 'ERR_JWE_INVALID');
+    if (!isJweError) {
+      console.error("Session error on home page:", error);
+    }
   }
   await upsertUserFromSession(session);
 

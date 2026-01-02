@@ -62,10 +62,11 @@ from mcp_server.tools.emails import (
     create_label,
 )
 
-# Load environment variables
+# Load environment variables from root .env.local
 APP_DIR = Path(__file__).parent
-load_dotenv(APP_DIR / ".env.local", override=False)
-load_dotenv(APP_DIR / ".env", override=False)
+ROOT_DIR = APP_DIR.parent.parent  # biz-os/
+load_dotenv(ROOT_DIR / ".env.local", override=False)
+load_dotenv(ROOT_DIR / ".env", override=False)
 
 # ============================================================
 # Server Configuration

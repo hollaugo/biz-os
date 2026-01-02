@@ -38,13 +38,26 @@ if [[ ! -f "$INSTALLED_MARKER" ]]; then
 fi
 
 # ---------------------------------------------
-# Verify environment files exist
+# Verify environment file exists
 # ---------------------------------------------
-if [[ ! -f "$WEB_DIR/.env.local" ]]; then
-  echo "❌ Missing web/.env.local"
-  echo "   Run: cp .env.example web/.env.local"
+if [[ ! -f "$ROOT_DIR/.env.local" ]]; then
+  echo "❌ Missing .env.local"
+  echo "   Run: cp .env.example .env.local"
   echo "   Then fill in your credentials."
   exit 1
+fi
+
+# ---------------------------------------------
+# Symlink root .env.local to web/.env.local
+# (Next.js expects .env.local in its directory)
+# ---------------------------------------------
+if [[ ! -L "$WEB_DIR/.env.local" ]]; then
+  # Remove existing file if it exists (not a symlink)
+  if [[ -f "$WEB_DIR/.env.local" ]]; then
+    rm "$WEB_DIR/.env.local"
+  fi
+  ln -s "$ROOT_DIR/.env.local" "$WEB_DIR/.env.local"
+  echo "📎 Linked .env.local → web/.env.local"
 fi
 
 # ---------------------------------------------

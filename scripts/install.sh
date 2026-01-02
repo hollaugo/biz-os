@@ -92,44 +92,22 @@ echo "All prerequisites satisfied!"
 echo ""
 
 # ---------------------------------------------
-# Setup Environment Files
+# Setup Environment File (single root .env.local)
 # ---------------------------------------------
-echo "Setting up environment files..."
+echo "Setting up environment..."
 
-ENV_CREATED=false
-
-# Web .env.local (from root .env.example)
-if [[ ! -f "$WEB_DIR/.env.local" ]]; then
+if [[ ! -f "$ROOT_DIR/.env.local" ]]; then
   if [[ -f "$ROOT_DIR/.env.example" ]]; then
-    cp "$ROOT_DIR/.env.example" "$WEB_DIR/.env.local"
-    echo "📄 Created web/.env.local"
-    ENV_CREATED=true
+    cp "$ROOT_DIR/.env.example" "$ROOT_DIR/.env.local"
+    echo "📄 Created .env.local"
+    echo ""
+    echo "⚠️  You need to configure .env.local with your credentials:"
+    echo "   • Auth0 (domain, client ID, client secret)"
+    echo "   • OpenAI API key"
+    echo "   • Google OAuth (client ID, client secret)"
   fi
 else
-  echo "📄 web/.env.local already exists (skipping)"
-fi
-
-# MCP Server .env.local
-if [[ ! -f "$MCP_DIR/.env.local" ]]; then
-  if [[ -f "$MCP_DIR/.env.example" ]]; then
-    cp "$MCP_DIR/.env.example" "$MCP_DIR/.env.local"
-    echo "📄 Created mcp-servers/email-mcp/.env.local"
-    ENV_CREATED=true
-  fi
-else
-  echo "📄 mcp-servers/email-mcp/.env.local already exists (skipping)"
-fi
-
-if [ "$ENV_CREATED" = true ]; then
-  echo ""
-  echo "⚠️  Environment files created! You need to configure them:"
-  echo "   - web/.env.local"
-  echo "   - mcp-servers/email-mcp/.env.local"
-  echo ""
-  echo "   Required credentials:"
-  echo "   • Auth0 (domain, client ID, client secret)"
-  echo "   • OpenAI API key"
-  echo "   • Google OAuth (client ID, client secret)"
+  echo "📄 .env.local already exists (skipping)"
 fi
 
 echo ""
@@ -167,8 +145,7 @@ echo ""
 echo "Next steps:"
 echo ""
 echo "1. Configure your environment variables:"
-echo "   - Edit: web/.env.local"
-echo "   - Edit: mcp-servers/email-mcp/.env.local"
+echo "   Edit: .env.local"
 echo ""
 echo "   Required variables:"
 echo "   - AUTH0_DOMAIN, AUTH0_CLIENT_ID, AUTH0_CLIENT_SECRET"

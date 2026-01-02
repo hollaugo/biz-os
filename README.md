@@ -26,11 +26,10 @@ cd biz-os
 
 # 2. Ensure Docker Desktop is running
 
-# 3. Configure environment files
-cp .env.example web/.env.local
-cp mcp-servers/email-mcp/.env.example mcp-servers/email-mcp/.env.local
+# 3. Configure environment
+cp .env.example .env.local
 
-# 4. Edit both .env.local files with your credentials:
+# 4. Edit .env.local with your credentials:
 #    - Auth0 (domain, client ID, secret)
 #    - OpenAI API key
 #    - Google OAuth (for Gmail access)
@@ -121,7 +120,7 @@ biz-os/
 Copy the example and fill in your credentials:
 
 ```bash
-cp .env.example web/.env.local
+cp .env.example .env.local
 ```
 
 **Required variables:**
