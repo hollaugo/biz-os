@@ -1,0 +1,50 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-hover: #1f1f1f;
+  --muted: #606060;
+  --border: #e6e6e6;
+  --surface: #ffffff;
+  --surface-soft: #f7f7f7;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  --font-sans: "Manrope", "Helvetica Neue", "Helvetica", sans-serif;
+  --font-serif: "Fraunces", "Georgia", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #f5f5f5;
+    --primary: #f5f5f5;
+    --primary-hover: #ffffff;
+    --muted: #a6a6a6;
+    --border: #262626;
+    --surface: #111111;
+    --surface-soft: #1a1a1a;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

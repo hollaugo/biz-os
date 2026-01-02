@@ -1,0 +1,2 @@
+-- Optional seed data for local development.
+-- This file runs on `supabase db reset`.

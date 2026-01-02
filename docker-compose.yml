@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  # Next.js Web Application
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - .env.docker
+    depends_on:
+      - mcp
+      - db
+    restart: unless-stopped
+
+  # Email MCP Server (Python/FastMCP)
+  mcp:
+    build:
+      context: ./mcp-servers/email-mcp
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env.docker
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # PostgreSQL Database (Supabase-compatible)
+  db:
+    image: supabase/postgres:15.1.0.117
+    ports:
+      - "54322:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./supabase/migrations:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+  # Supabase Studio (optional - for DB management)
+  studio:
+    image: supabase/studio:20240101-5e5586d
+    ports:
+      - "54323:3000"
+    environment:
+      STUDIO_PG_META_URL: http://meta:8080
+      POSTGRES_PASSWORD: postgres
+      DEFAULT_ORGANIZATION_NAME: Biz OS
+      DEFAULT_PROJECT_NAME: Biz OS
+      SUPABASE_URL: http://localhost:54321
+      SUPABASE_PUBLIC_URL: http://localhost:54321
+    depends_on:
+      - db
+      - meta
+    restart: unless-stopped
+
+  # Supabase Meta (required for Studio)
+  meta:
+    image: supabase/postgres-meta:v0.68.0
+    ports:
+      - "8080:8080"
+    environment:
+      PG_META_PORT: 8080
+      PG_META_DB_HOST: db
+      PG_META_DB_PORT: 5432
+      PG_META_DB_NAME: postgres
+      PG_META_DB_USER: postgres
+      PG_META_DB_PASSWORD: postgres
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

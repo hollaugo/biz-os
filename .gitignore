@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# Environment files (contain secrets)
+.env.local
+.env*.local
+*.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Package manager locks (optional - uncomment to track)
+# package-lock.json
+# uv.lock
+
+# Supabase local
+.supabase/
+
+# Installation marker
+.installed
+
+# Misc
+*.tgz
+.turbo
